@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汇盾｜留学换汇合规校验服务平台 · 三创赛项目报告书</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:#1f2d3d;background:#f5f8fc;line-height:1.75;font-size:14.5px;padding:28px 20px 60px}
+.wrap{max-width:820px;margin:0 auto}
+header.hero{background:linear-gradient(135deg,#1a4d2e 0%,#2d8659 50%,#3a9d6e 100%);color:#fff;border-radius:16px;padding:34px 36px;margin-bottom:22px}
+header.hero .kicker{font-size:12.5px;letter-spacing:2px;opacity:.8;margin-bottom:8px}
+header.hero h1{font-size:22px;font-weight:800;margin-bottom:10px}
+header.hero .sub{font-size:13px;opacity:.9}
+h2.sec{font-size:18px;font-weight:800;color:#1a4d2e;margin:28px 0 12px;padding-left:12px;border-left:5px solid #2d8659;line-height:1.4}
+h3.sub{font-size:15px;color:#2d8659;margin:16px 0 8px;font-weight:700}
+p{font-size:14px;color:#1f2d3d;line-height:1.8;margin:0 0 10px}
+.doc-section{background:#fff;border-radius:12px;padding:18px 22px;margin:0 0 12px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:10px;overflow:hidden;margin:0 0 12px}
+thead th{background:#2d8659;color:#fff;font-weight:700;text-align:left;padding:8px 12px;font-size:12px}
+tbody td{padding:8px 12px;border-bottom:1px solid #dce5f0;vertical-align:top;line-height:1.6}
+tbody tr:last-child td{border-bottom:none}
+td.k{font-weight:700;color:#2d8659;white-space:nowrap}
+.callout{margin:0 0 12px;padding:12px 16px;background:#e8f5e9;border-left:4px solid #2d8659;border-radius:8px;font-size:13px;color:#1a4d2e}
+.callout.warn{background:#fff3e0;border-left-color:#d97706;color:#7a4a06}
+.callout.q{margin-top:14px;background:#f0f7f4;border:1px solid #c9e4d4;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#3a6d4e}
+.callout.q b{color:#1a4d2e}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.tag-ev{background:#e8f5e9;color:#2e7d32}
+.tag-wait{background:#fff3e0;color:#b26a00}
+.tag-ref{background:#e3f2fd;color:#1565c0}
+.stat-grid{display:flex;gap:12px;margin:0 0 12px}
+.stat{flex:1;text-align:center;padding:14px;background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.04);border-top:3px solid #2d8659}
+.stat .num{font-size:20px;color:#2d8659;font-weight:800}
+.stat .label{font-size:11px;color:#5b6b80;margin-top:4px}
+.timeline{list-style:none;padding:0;margin:0 0 12px}
+.timeline li{position:relative;padding-left:24px;padding-bottom:12px;border-left:2px solid #c9e4d4;margin-left:6px}
+.timeline li:last-child{border-left-color:transparent;padding-bottom:0}
+.timeline li::before{content:'';position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#2d8659}
+.timeline strong{font-size:13px;color:#2d8659}
+.timeline p{font-size:13px;color:#4a5568;margin:4px 0 0}
+.end_page{margin-top:20px;padding:32px 24px;text-align:center;background:linear-gradient(135deg,#c9e4d4 0%,#e8f5e9 100%);border-radius:14px}
+.end_page h1{font-size:20px;color:#1a4d2e;margin:0 0 8px;font-weight:800}
+.end_page p{font-size:13px;color:#5b6b80}
+@media print{body{padding:0;background:#fff}table{box-shadow:none;border:1px solid #dce5f0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+<div class="kicker">三创赛第十七届常规赛 · 互联网金融赛道</div>
+<h1>汇盾｜留学换汇合规校验服务平台</h1>
+<div class="sub">留学换汇防坑计算器 · 横向比价 · 合规引导 · 2026年12月</div>
+</header>
+
+<!-- 摘要 -->
+<h2 class="sec">项目摘要</h2>
+<div class="doc-section">
+<p><strong>留学家庭购汇/结汇时，最大的痛点是横向比价——</strong>银行买入价与卖出价混淆、现汇与现钞分不清，导致实际支出与心理预期偏差。项目开发"留学换汇防坑计算器"：7主流币种×购汇/结汇×现汇/现钞四象限，系统根据方向自动匹配正确牌价，从代码层杜绝"看错价"；多API抓取链（中间价→即期→1年均值三级降级）获取基准数据，±10%（实时）/±25%（兜底）双阈值识别录入错误。</p>
+<p>流量入口为"生涯规划罗盘"——覆盖12-22岁学生升学决策，留学路径自然导流至汇率模块。To C面向12-22岁留学生/出境家庭；To B面向18-22岁全部高校（保研资格院校为大头）+12-18岁国家学校学段+国际比赛团队赛辅助报名机构（国内外高校，保研加分竞赛为大头，含国际高中，不含大部分国内高中）。商业模式：To C换汇陪跑¥299/年 + To B白标授权¥3,000-8,000/年。技术底座已在重庆WAKEATHON黑客松MiniRange信创靶场完成安全验证。合规边界：不撮合交易、不触碰资金、不提供投资建议，仅做牌价校验与持牌渠道引导。</p>
+</div>
+
+<!-- 一、痛点与调研 -->
+<h2 class="sec">一、痛点与调研</h2>
+<div class="doc-section">
+<h3 class="sub">痛点①：留学生换汇看不懂牌价——买入价与卖出价混淆</h3>
+<p>留学家庭购汇/结汇时，银行同时展示买入价（银行买外币的价格）和卖出价（银行卖外币的价格），加上现汇与现钞的区别，四象限极易混淆。学生往往只看到一个"汇率"数字，购汇时用了买入价方向，结汇时用了卖出价方向，导致实际支出与心理预期出现偏差。</p>
+<table>
+<thead><tr><th>维度</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td class="k">调研方式</td><td><span class="tag tag-wait">【待补充实证】</span> 计划通过问卷星发放，目标样本200份，覆盖3所海外留学生群体</td></tr>
+<tr><td class="k">样本量</td><td><span class="tag tag-wait">【待补充实证】</span></td></tr>
+<tr><td class="k">对应解法</td><td>汇率计算器四象限交互引导——系统根据购汇/结汇方向自动匹配正确牌价，从代码层杜绝"看错价"</td></tr>
+</tbody>
+</table>
+
+<h3 class="sub">痛点②：汇率信息分散——没有统一横向比价</h3>
+<p>银行APP展示自家牌价，新浪财经展示当日参考价，极简汇率做换算——各看各的，没有一个工具帮用户横向比价：录入银行牌价后自动比对实时中间价，偏离即提示。</p>
+<table>
+<thead><tr><th>维度</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td class="k">调研方式</td><td><span class="tag tag-wait">【待补充实证】</span> 计划访谈10名留学生+5名留学中介</td></tr>
+<tr><td class="k">样本量</td><td><span class="tag tag-wait">【待补充实证】</span></td></tr>
+<tr><td class="k">对应解法</td><td>多API抓取链（中间价→即期→1年均值）+7币种统一参考——横向比价，偏离即提示</td></tr>
+</tbody>
+</table>
+
+<h3 class="sub">痛点③：换汇合规风险——朋友圈换汇/黄牛违法但学生不知道</h3>
+<p>部分家庭因缺乏合规意识转向私下换汇渠道（朋友圈换汇/黄牛/地下钱庄），面临资金损失与法律风险。年度便利化额度各5万美元，超限须凭真实用途材料。</p>
+<table>
+<thead><tr><th>维度</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td class="k">调研方式</td><td><span class="tag tag-wait">【待补充实证】</span> 计划通过留学论坛帖文分析+3名银行从业者访谈</td></tr>
+<tr><td class="k">样本量</td><td><span class="tag tag-wait">【待补充实证】</span></td></tr>
+<tr><td class="k">对应解法</td><td>合规三提醒常驻界面+引导持牌银行/特许机构——不撮合交易只引导渠道</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout q"><b>评委可能追问：</b>调研数据来源是什么？<br>应答要点：调研计划已列明方式（问卷星/访谈/论坛分析），数据待补充实证。挑战赛阶段以产品逻辑+合规框架为主，调研数据在校赛前完成。</div>
+
+<!-- 二、产品方案 -->
+<h2 class="sec">二、产品方案</h2>
+<div class="doc-section">
+<h3 class="sub">核心产品：留学换汇防坑计算器</h3>
+<p><strong>横向比价</strong>是核心价值——用户录入银行牌价，系统自动抓取实时中间价比对，偏离即提示。7主流币种（USD/GBP/EUR/AUD/CAD/JPY/HKD）×购汇/结汇×现汇/现钞四象限，系统根据方向自动匹配正确牌价。</p>
+<div class="stat-grid">
+<div class="stat"><div class="num">7</div><div class="label">主流币种</div></div>
+<div class="stat"><div class="num">4</div><div class="label">象限（购汇结汇×现汇现钞）</div></div>
+<div class="stat"><div class="num">3</div><div class="label">API抓取链降级</div></div>
+<div class="stat"><div class="num">2</div><div class="label">阈值（±10%/±25%）</div></div>
+</div>
+
+<h3 class="sub">流量入口：生涯规划罗盘</h3>
+<p>面向中国大陆就读初中和高中的学生升学决策工具，覆盖12-22岁路径规划。留学路径自然导流至汇率模块——学生在做升学规划时，如果选择了留学方向，系统引导其使用汇率计算器进行换汇准备。</p>
+<p><strong>To C覆盖：</strong>12-22岁学生与家庭（留学生/出境旅行者）<br>
+<strong>To B学校·高校：</strong>18-22岁全部高校，保研资格院校为大头<br>
+<strong>To B学校·学段：</strong>12-18岁国家学校学段（小学到高中）<br>
+<strong>To B机构·国际比赛：</strong>国内外高校（保研资格院校的保研加分竞赛为大头）+国际高中，不含大部分国内高中——团队赛辅助报名+科研数据下载+国际比赛报名（国际化使用）</p>
+
+<h3 class="sub">合规三提醒常驻</h3>
+<p>页面常驻三条合规提醒：①个人结售汇须通过持牌银行/特许机构/代兑机构办理；②年度便利化额度各5万美元，超限凭真实用途材料；③购付汇不得用于境外购房/证券/人寿保险。同时引导用户通过持牌商业银行办理，远离私下换汇风险。</p>
+</div>
+<div class="callout q"><b>评委可能追问：</b>生涯规划罗盘和汇率工具是什么关系？<br>应答要点：流量入口——学生在做升学规划时选择留学路径，系统自然导流至汇率计算器。不是功能堆砌，是场景衔接。</div>
+
+<!-- 三、创新点 -->
+<h2 class="sec">三、创新点</h2>
+<div class="doc-section">
+<table>
+<thead><tr><th style="width:18%">创新点</th><th style="width:32%">比较对象</th><th>本项目差异</th></tr></thead>
+<tbody>
+<tr>
+<td class="k">① 横向比价校验</td>
+<td>银行APP（如工行手机银行）：展示买入价/卖出价但无偏离检测，用户只能肉眼比对</td>
+<td>用户录入银行牌价，系统自动抓取中间价比对，偏离超阈值主动提示——银行APP被动展示，我们主动校验</td>
+</tr>
+<tr>
+<td class="k">② 多API三级降级抓取</td>
+<td>新浪财经/XE.com：展示当日汇率但无抓取链降级，抓取失败显示空白</td>
+<td>中间价→即期→1年均值三级降级，永不空白；±10%/±25%双阈值区分实时/兜底</td>
+</tr>
+<tr>
+<td class="k">③ 合规提醒常驻+持牌渠道引导</td>
+<td>极简汇率/汇率换算器：只换算不提醒合规，用户不知道朋友圈换汇违法</td>
+<td>三条合规提醒常驻界面+引导持牌银行/特许机构——不撮合交易只引导渠道</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout q"><b>评委可能追问：</b>横向比价和银行APP有什么区别？<br>应答要点：银行APP展示自家牌价（被动），我们做跨行横向比价（主动）——录入任意银行牌价，系统自动比对中间价，偏离即提示。互补不替代。</div>
+
+<!-- 四、商业模式 -->
+<h2 class="sec">四、商业模式</h2>
+<div class="doc-section">
+<table>
+<thead><tr><th style="width:14%">层级</th><th style="width:26%">产品/服务</th><th style="width:20%">目标客群</th><th>收费形态</th></tr></thead>
+<tbody>
+<tr><td class="k">To C 免费</td><td>汇率计算器基础版（7币种+四象限+偏离检测+合规提醒）</td><td>12-22岁留学生/出境旅行者</td><td>永久免费；生涯规划罗盘导流</td></tr>
+<tr><td class="k">To C ¥299</td><td>留学换汇陪跑包（牌价监控+换汇时机建议+合规答疑）</td><td>12-22岁有留学/中外合作需求的家庭</td><td>¥299/年</td></tr>
+<tr><td class="k">To B·高校</td><td>高校白标版（品牌定制+多校部署）</td><td>18-22岁全部高校（保研资格院校为大头）</td><td>¥3,000-8,000/家/年</td></tr>
+<tr><td class="k">To B·学段</td><td>国家学校学段白标版（生涯规划+汇率模块）</td><td>12-18岁国家学校学段</td><td>¥3,000-8,000/家/年</td></tr>
+<tr><td class="k">To B·机构</td><td>国际比赛团队赛辅助报名+科研数据下载+国际比赛报名</td><td>国内外高校（保研加分竞赛为大头）+国际高中（不含大部分国内高中）</td><td>¥3,000-8,000/家/年</td></tr>
+</tbody>
+</table>
+
+<h3 class="sub">单位经济模型</h3>
+<table>
+<thead><tr><th>指标</th><th>假设</th><th>来源标注</th></tr></thead>
+<tbody>
+<tr><td class="k">CAC</td><td>≈0（生涯规划罗盘自然导流）</td><td><span class="tag tag-wait">【待补充实证：需实测导流转化率】</span></td></tr>
+<tr><td class="k">LTV</td><td>¥299陪跑×复购率</td><td><span class="tag tag-wait">【待补充实证：需10组用户实测】</span></td></tr>
+<tr><td class="k">毛利率</td><td>≈85%（纯本地零边际成本）</td><td><span class="tag tag-wait">【待补充实证：需实测服务器部署成本】</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout q"><b>评委可能追问：</b>To B为什么不含大部分国内高中？<br>应答要点：国内高中无保研加分竞赛场景，国际比赛报名需求弱；国际高中有留学+国际竞赛双重需求。不含大部分国内高中是市场判断，不是歧视。</div>
+
+<!-- 五、三年财务预测 -->
+<h2 class="sec">五、三年财务预测框架</h2>
+<div class="doc-section">
+<table>
+<thead><tr><th>指标</th><th>Y1</th><th>Y2</th><th>Y3</th></tr></thead>
+<tbody>
+<tr><td class="k">C端用户数（12-22岁）</td><td><span class="tag tag-wait">【待补充实证】</span></td><td><span class="tag tag-wait">【待补充实证】</span></td><td><span class="tag tag-wait">【待补充实证】</span></td></tr>
+<tr><td class="k">¥299陪跑转化数</td><td><span class="tag tag-wait">【待补充实证】</span></td><td><span class="tag tag-wait">【待补充实证】</span></td><td><span class="tag tag-wait">【待补充实证】</span></td></tr>
+<tr><td class="k">B端·高校（18-22岁）</td><td>0</td><td>1-2所<span class="tag tag-wait">【基于推演】</span></td><td>3-5所<span class="tag tag-wait">【基于推演】</span></td></tr>
+<tr><td class="k">B端·学段（12-18岁）</td><td>0</td><td>0-1所<span class="tag tag-wait">【基于推演】</span></td><td>1-3所<span class="tag tag-wait">【基于推演】</span></td></tr>
+<tr><td class="k">B端·国际比赛机构</td><td>0</td><td>0-1家<span class="tag tag-wait">【基于推演】</span></td><td>1-3家<span class="tag tag-wait">【基于推演】</span></td></tr>
+<tr><td class="k">营收（万元）</td><td>≈0</td><td>0.3-0.8</td><td>2.0-6.0</td></tr>
+<tr><td class="k">毛利率</td><td>—</td><td>≈85%</td><td>≈85%</td></tr>
+</tbody>
+</table>
+<p style="font-size:12px;color:#718096">所有假设标注"基于XX推演，需实测校准"。Y1以产品验证为主，Y2开始B端试水，Y3规模化。</p>
+</div>
+
+<!-- 六、竞品对比 -->
+<h2 class="sec">六、竞品对比</h2>
+<div class="doc-section">
+<table>
+<thead><tr><th>维度</th><th>银行APP</th><th>新浪财经</th><th>极简汇率</th><th>本项目</th></tr></thead>
+<tbody>
+<tr><td class="k">牌价展示</td><td>✅买入/卖出价</td><td>✅当日汇率</td><td>✅换算</td><td>✅四象限</td></tr>
+<tr><td class="k">横向比价</td><td>❌仅自家牌价</td><td>❌仅参考价</td><td>❌仅换算</td><td>✅录入比对中间价</td></tr>
+<tr><td class="k">偏离检测</td><td>❌</td><td>❌</td><td>❌</td><td>✅±10%/±25%</td></tr>
+<tr><td class="k">多API降级</td><td>❌</td><td>❌</td><td>❌</td><td>✅三级降级</td></tr>
+<tr><td class="k">合规提醒</td><td>❌</td><td>❌</td><td>❌</td><td>✅三条常驻</td></tr>
+<tr><td class="k">持牌渠道引导</td><td>✅自家银行</td><td>❌</td><td>❌</td><td>✅</td></tr>
+<tr><td class="k">生涯规划导流</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- 七、风险与合规 -->
+<h2 class="sec">七、风险与合规</h2>
+<div class="doc-section">
+<h3 class="sub">外汇管理局五条红线</h3>
+<table>
+<thead><tr><th style="width:8%">序号</th><th>红线</th></tr></thead>
+<tbody>
+<tr><td class="k">1</td><td>个人结售汇必须通过持牌银行/特许机构/代兑机构办理</td></tr>
+<tr><td class="k">2</td><td>朋友圈换汇、黄牛、地下钱庄、私下APP换汇全部违法</td></tr>
+<tr><td class="k">3</td><td>境内个人年度购汇/结汇便利化额度各等值5万美元，超限凭真实用途材料</td></tr>
+<tr><td class="k">4</td><td>不得分拆购汇、不得出借借用额度，违者列入关注名单当年+2年</td></tr>
+<tr><td class="k">5</td><td>购付汇不得用于境外购房/证券/人寿保险等资本项目</td></tr>
+</tbody>
+</table>
+
+<h3 class="sub">产品三条"不"</h3>
+<div class="callout warn">
+<p><strong>不撮合交易</strong>——不连接买卖双方<br>
+<strong>不触碰资金</strong>——不经过任何资金账户<br>
+<strong>不报价不给投资建议</strong>——只做银行牌价录入校验+持牌渠道引导</p>
+</div>
+
+<h3 class="sub">阈值论证口径</h3>
+<p>±10%和±25%是<strong>工程经验参数</strong>，推导链：美元现汇买卖价差法定≤中间价1%、现钞≤4%；正常牌价偏离中间价约±2%；10%=正常2%+8个百分点缓冲避免误报；25%=10%录入容忍+15%极端年度波动空间。抓到实时中间价用10%严判，1年均值兜底放宽到25%。</p>
+</div>
+<div class="callout q"><b>评委可能追问：</b>±10%/±25%阈值依据？<br>应答要点：工程经验参数非监管规定。现汇价差法定≤1%+正常偏离±2%→10%加8%缓冲；25%=10%+15%极端波动。实时抓取用10%严判，均值兜底放宽到25%。</div>
+
+<!-- 八、团队与背书 -->
+<h2 class="sec">八、团队与背书</h2>
+<div class="doc-section">
+<table>
+<thead><tr><th style="width:20%">维度</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td class="k">申报者</td><td>丁凡钧（华东交通大学·软件工程·2027届本科）</td></tr>
+<tr><td class="k">技术底座</td><td>纯本地零依赖·单文件HTML·数据仅存本机</td></tr>
+<tr><td class="k">黑客松佐证</td><td>重庆WAKEATHON黑客松MiniRange信创靶场——红蓝紫队演练、国产化环境适配（amd64+arm64）<span class="tag tag-ref">[已验证]</span></td></tr>
+<tr><td class="k">场景参考</td><td>北京电子6所安全场景——仅参考文献，未建立合作<span class="tag tag-wait">[待补意向书]</span></td></tr>
+<tr><td class="k">To C 覆盖</td><td>12-22岁学生与家庭</td></tr>
+<tr><td class="k">To B·高校</td><td>18-22岁全部高校（保研资格院校为大头）</td></tr>
+<tr><td class="k">To B·学段</td><td>12-18岁国家学校学段</td></tr>
+<tr><td class="k">To B·机构</td><td>国际比赛团队赛辅助报名（国内外高校+国际高中，不含大部分国内高中）</td></tr>
+<tr><td class="k">To C 覆盖</td><td>12-22岁学生与家庭</td></tr>
+<tr><td class="k">To B·高校</td><td>18-22岁全部高校（保研资格院校为大头）</td></tr>
+<tr><td class="k">To B·学段</td><td>12-18岁国家学校学段</td></tr>
+<tr><td class="k">To B·机构</td><td>国际比赛团队赛辅助报名（国内外高校+国际高中，不含大部分国内高中）</td></tr>
+<tr><td class="k">挑战杯佐证</td><td>挑战杯B3申报表+学术论文+答辩PPT——科技发明制作B类·B1计算机</td></tr>
+<tr><td class="k">代码仓库</td><td>D2023091001000325/compass-rules-engine-20261202</td></tr>
+</tbody>
+</table>
+<p style="font-size:12px;color:#718096">MiniRange仅作技术可信度背书一句带过，不作商业主体。北京6所只能写"场景参考"，禁止出现"合作/联合/签约"字样。</p>
+</div>
+<div class="callout q"><b>评委可能追问：</b>MiniRange和本项目什么关系？<br>应答要点：MiniRange是工控安全靶场，仅作技术可信度背书（一句带过），不作商业主体。本项目是汇率校验工具，两者技术栈不同但工程能力可迁移。</div>
+
+<!-- 九、路演PPT -->
+<h2 class="sec">九、路演PPT逐页脚本（15页）</h2>
+<div class="doc-section">
+<table>
+<thead><tr><th style="width:6%">页</th><th style="width:22%">标题</th><th style="width:32%">一句话论点</th><th>视觉建议</th></tr></thead>
+<tbody>
+<tr><td class="k">1</td><td>封面</td><td>留学换汇防坑计算器——横向比价不花冤枉钱</td><td>深绿黑学术风+AI配图</td></tr>
+<tr><td class="k">2</td><td>痛点</td><td>留学生换汇看不懂买入价/卖出价，实际支出偏差</td><td>四象限拆解图</td></tr>
+<tr><td class="k">3</td><td>调研</td><td>三条痛点×调研方式×样本量</td><td>调研方法矩阵表</td></tr>
+<tr><td class="k">4</td><td>产品</td><td>7币种×购汇结汇×现汇现钞四象限</td><td>四象限交互截图</td></tr>
+<tr><td class="k">5</td><td>多API抓取链</td><td>中间价→即期→1年均值三级降级</td><td>抓取链流程图</td></tr>
+<tr><td class="k">6</td><td>双阈值防错</td><td>±10%实时严判/±25%均值兜底</td><td>阈值推导链图</td></tr>
+<tr><td class="k">7</td><td>合规三提醒</td><td>不撮合/不碰资金/不报价——只校验引导</td><td>三红线常驻截图</td></tr>
+<tr><td class="k">8</td><td>生涯规划罗盘</td><td>12-22岁升学决策→留学路径导流汇率工具</td><td>导流路径图</td></tr>
+<tr><td class="k">9</td><td>创新点</td><td>横向比价/多API降级/合规常驻</td><td>三条创新×对标表</td></tr>
+<tr><td class="k">10</td><td>商业模式</td><td>To C 12-22岁免费/¥299陪跑 + To B高校/学段/国际比赛机构三线白标</td><td>三层变现模型图（To C+To B学校+To B机构）</td></tr>
+<tr><td class="k">11</td><td>竞品对比</td><td>银行APP/财经网站/汇率APP/我们</td><td>四列对比表</td></tr>
+<tr><td class="k">12</td><td>财务预测</td><td>Y1-Y3营收/毛利率/高校+学段+机构客户数</td><td>三年财务柱状图</td></tr>
+<tr><td class="k">13</td><td>风险合规</td><td>外汇管理局五条红线+产品三条不</td><td>五条红线清单</td></tr>
+<tr><td class="k">14</td><td>团队背书</td><td>MiniRange技术可信度+代码仓库</td><td>技术背书一页</td></tr>
+<tr><td class="k">15</td><td>结尾</td><td>纯本地零依赖·数据仅存本机</td><td>绿黑学术风收尾</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- 十、答辩预判 -->
+<h2 class="sec">十、答辩预判11问</h2>
+<div class="doc-section">
+<table>
+<thead><tr><th style="width:6%">#</th><th style="width:30%">雷题</th><th>应答要点</th></tr></thead>
+<tbody>
+<tr><td class="k">1</td><td>会不会被银行APP替代？</td><td>银行APP被动展示自家牌价，我们主动横向比价——录入任意银行牌价自动比对中间价。互补不替代：银行APP是渠道，我们是校验层</td></tr>
+<tr><td class="k">2</td><td>是不是变相换汇？</td><td>不撮合交易不碰资金不报价——只做牌价录入校验+持牌渠道引导。合规三条"不"写进产品</td></tr>
+<tr><td class="k">3</td><td>MiniRange和本项目什么关系？</td><td>MiniRange是工控安全靶场，仅作技术可信度背书一句带过，不作商业主体</td></tr>
+<tr><td class="k">4</td><td>北京6所是不是合作方？</td><td>场景参考，未建立合作——只能写"场景参考"，禁止"合作/联合/签约"</td></tr>
+<tr><td class="k">5</td><td>±10%/±25%阈值依据？</td><td>工程经验参数：现汇价差法定≤1%+正常偏离±2%→10%加8%缓冲；25%=10%+15%极端波动</td></tr>
+<tr><td class="k">6</td><td>生涯规划罗盘和汇率工具什么关系？</td><td>流量入口——12-22岁学生升学规划选择留学路径，自然导流至汇率工具。非功能堆砌</td></tr>
+<tr><td class="k">7</td><td>数据隐私怎么保证？</td><td>纯本地零依赖，数据仅存本机localStorage，不上传任何服务器</td></tr>
+<tr><td class="k">8</td><td>怎么获客？</td><td>生涯规划罗盘免费覆盖12-22岁→留学路径导流→汇率工具免费→¥299陪跑转化</td></tr>
+<tr><td class="k">9</td><td>为什么选互联网金融赛道？</td><td>汇率工具直接服务留学生换汇场景，互联网金融赛道九大主题之一</td></tr>
+<tr><td class="k">10</td><td>挑战杯和三创赛什么关系？</td><td>双赛共用技术底座——挑战杯侧重规则校验学术性，三创赛侧重商业模式创业性</td></tr>
+<tr><td class="k">11</td><td>To B为什么不含大部分国内高中？</td><td>国内高中无保研加分竞赛场景，国际比赛报名需求弱；国际高中有留学+国际竞赛双重需求。不含大部分国内高中是市场判断</td></tr>
+<tr><td class="k">11</td><td>To B为什么不含大部分国内高中？</td><td>国内高中无保研加分竞赛场景，国际比赛报名需求弱；国际高中有留学+国际竞赛双重需求。不含大部分国内高中是市场判断</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- 十一、代码仓库清单 -->
+<h2 class="sec">十一、代码仓库上传清单</h2>
+<div class="doc-section">
+<table>
+<thead><tr><th style="width:18%">分类</th><th>文件</th><th style="width:20%">标注</th></tr></thead>
+<tbody>
+<tr><td class="k">src/</td><td>汇率计算器HTML（主产品）</td><td>三创赛新增</td></tr>
+<tr><td class="k">web/</td><td>生涯规划罗盘HTML（流量入口）</td><td>三创赛新增</td></tr>
+<tr><td class="k">experiments/</td><td>多API抓取链测试脚本</td><td>三创赛新增</td></tr>
+<tr><td class="k">surveys/</td><td>痛点调研问卷星链接+数据</td><td><span class="tag tag-wait">【待补充实证】</span></td></tr>
+<tr><td class="k">docs/</td><td>商业计划书+财务预测+竞品对比</td><td>三创赛新增</td></tr>
+<tr><td class="k">submissions/</td><td>挑战杯B3申报表+学术论文+PPT</td><td>挑战杯料</td></tr>
+<tr><td class="k">佐证/</td><td>MiniRange项目卡+雾客松作战卡</td><td>黑客松佐证</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- 十二、与挑战杯差异 -->
+<h2 class="sec">十二、与挑战杯申报书的差异说明</h2>
+<div class="doc-section">
+<table>
+<thead><tr><th style="width:16%">维度</th><th>挑战杯版</th><th>三创赛版</th></tr></thead>
+<tbody>
+<tr><td class="k">定位</td><td>规则前置·合规校验双作品系统</td><td>汇率校验工具+生涯规划流量入口</td></tr>
+<tr><td class="k">主体</td><td>MathCheck美赛组队引擎</td><td>汇率计算器（互联网金融）</td></tr>
+<tr><td class="k">侧重</td><td>学术性·技术创新21项</td><td>商业性·创新3条+商业模式</td></tr>
+<tr><td class="k">To C 覆盖</td><td>初一至高三连续升学</td><td><strong>12-22岁</strong>全学段</td></tr>
+<tr><td class="k">To B 范围</td><td>未明确</td><td><strong>18-22岁全部高校</strong>（保研资格院校为大头）+<strong>12-18岁国家学校学段</strong>+<strong>国际比赛团队赛辅助报名机构</strong>（国内外高校+国际高中，不含大部分国内高中）</td></tr>
+<tr><td class="k">合规</td><td>军警校视力手术窗口</td><td>外汇管理局五条红线</td></tr>
+<tr><td class="k">赛事</td><td>科技发明制作B类</td><td>互联网金融赛道</td></tr>
+<tr><td class="k">时间</td><td>12月10日截止</td><td>2027年1月20日报名截止</td></tr>
+</tbody>
+</table>
+</div>
+
+<section class="end_page">
+<h1>汇盾｜留学换汇合规校验服务平台</h1>
+<p>三创赛第十七届常规赛 · 互联网金融赛道 · 2026年12月</p>
+</section>
+
+</div>
+</body>
+</html>
